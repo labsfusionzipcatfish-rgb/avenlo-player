@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cold-start splash icon. Avenlo mark: dark green triangle with a gold sunrise. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <path android:fillColor="#0E2A24" android:pathData="M144.00,79.33 L211.67,200.67 L76.33,200.67 Z" />
+    <group>
+        <clip-path android:pathData="M144.00,79.33 L211.67,200.67 L76.33,200.67 Z" />
+        <path android:pathData="M111.33,172.67 A32.67,32.67 0 1 1 176.67,172.67 A32.67,32.67 0 1 1 111.33,172.67 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="144.00" android:startY="140.00"
+                    android:endX="144.00" android:endY="205.33"
+                    android:startColor="#F3DC9A"
+                    android:endColor="#C9A24A" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#0E2A24" android:pathData="M74.00,170.33 L214.00,170.33 L214.00,205.33 L74.00,205.33 Z" />
+        <path android:fillColor="#F3DC9A" android:pathData="M74.00,170.33 L214.00,170.33 L214.00,173.83 L74.00,173.83 Z" />
+    </group>
+</vector>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive launcher foreground, inside the 66dp safe zone. Avenlo mark: dark green triangle with a gold sunrise. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#0E2A24" android:pathData="M54.00,27.00 L83.00,79.00 L25.00,79.00 Z" />
+    <group>
+        <clip-path android:pathData="M54.00,27.00 L83.00,79.00 L25.00,79.00 Z" />
+        <path android:pathData="M40.00,67.00 A14.00,14.00 0 1 1 68.00,67.00 A14.00,14.00 0 1 1 40.00,67.00 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="54.00" android:startY="53.00"
+                    android:endX="54.00" android:endY="81.00"
+                    android:startColor="#F3DC9A"
+                    android:endColor="#C9A24A" />
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#0E2A24" android:pathData="M24.00,66.00 L84.00,66.00 L84.00,81.00 L24.00,81.00 Z" />
+        <path android:fillColor="#F3DC9A" android:pathData="M24.00,66.00 L84.00,66.00 L84.00,67.50 L24.00,67.50 Z" />
+    </group>
+</vector>
