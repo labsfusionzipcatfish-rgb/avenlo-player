@@ -25,7 +25,7 @@ work = "2.11.2"
 ksp = "2.3.11"
 
 # --- Database / paging ---
-room = "2.8.4"
+room = "2.8.5"
 paging = "3.5.1"
 
 # --- Media playback ---
