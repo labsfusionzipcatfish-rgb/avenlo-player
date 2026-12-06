@@ -1617,7 +1617,7 @@
 1	technical	app/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	imax|extended|uncut|remastered|vip|
 1	technical	app/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	multi[- ]?sub|multisub|dual[- ]?audio|remux|web[- ]?dl|webrip|bluray|bdrip|dvdrip|hdrip|
 1	technical	app/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	vostfr|vost|vf|subbed|dubbed|dublado|legendado|castellano|truefrench|hdlight|
-3	empty	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	\0
+5	empty	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	\0
 1	protocol	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	$base,en,null
 4	protocol	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	&api_key=
 1	protocol	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	&first_air_date_year=$year
@@ -1659,8 +1659,6 @@
 2	json	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	genres
 1	url	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	https://api.themoviedb.org
 1	url	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	https://image.tmdb.org/t/p
-1	url	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	https://owntv-tmdb-meta.xiannero.workers.dev
-1	url	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	https://tmdb.owntv.me
 3	json	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	id
 1	json	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	images
 3	json	app/src/main/java/tv/own/owntv/core/metadata/TmdbProvider.kt	imdb_id
@@ -2146,6 +2144,7 @@
 2	json	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesAuthStore.kt	t
 2	json	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesAuthStore.kt	u
 2	json	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesAuthStore.kt	vip
+1	empty	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	\0
 1	url	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	$base/api/v1$pathAndQuery
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	${it.key}=${java.net.URLEncoder.encode(it.value, "UTF-8")}
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	&
@@ -2157,14 +2156,15 @@
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Accept
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Api-Key
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Authorization
+1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Avenlo
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Bearer $token
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	DELETE
 2	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	GET
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Login response had no token
+1	log	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	Online subtitles need your own OpenSubtitles API key
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	OpenSubtitles
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	OpenSubtitles HTTP ${resp.code}
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	OpenSubtitles returned malformed JSON for $pathAndQuery
-1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	OwnTV
 2	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	POST
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	UTF-8
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	User-Agent
@@ -2177,7 +2177,6 @@
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	file_id
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	force_download
 1	url	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	https://$host
-1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	https://my-owntv-opensub.xiannero.workers.dev
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	level
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	logout call failed (ignored): ${it.message}
 1	protocol	app/src/main/java/tv/own/owntv/core/subtitles/OpenSubtitlesClient.kt	password
@@ -2687,10 +2686,9 @@
 1	log	app/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	syncMovie skip user-hidden profile=$profileId movieId=$movieId groupId=$groupId
 1	technical	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	.apk
 1	technical	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	Accept
-2	technical	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	OwnTV
+2	protocol	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	Avenlo
 1	log	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	UpdateManager
 2	technical	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	User-Agent
-1	technical	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	ahXN00/OwnTV
 1	mime	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	application/vnd.github+json
 1	json	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	assets
 1	json	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	body
@@ -2698,6 +2696,7 @@
 1	url	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	https://api.github.com/repos/$REPO/releases/latest
 1	log	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	install cancelled by user
 1	log	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	install refused status=$status message=$message
+1	url	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	labsfusionzipcatfish-rgb/avenlo-player
 1	json	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	name
 1	file-path	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	owntv-update
 1	file-path	app/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	owntv-update.apk
@@ -2773,28 +2772,24 @@
 1	protocol	app/src/main/java/tv/own/owntv/core/weather/WeatherData.kt	snow
 1	protocol	app/src/main/java/tv/own/owntv/core/weather/WeatherData.kt	sunny
 1	protocol	app/src/main/java/tv/own/owntv/core/weather/WeatherData.kt	thunder
-3	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	\0
+2	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	\0
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	&current=temperature_2m,weather_code,is_day
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	&timezone=auto
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	,
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	?latitude=$lat&longitude=$lon
-1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	OwnTV/1.0
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	UTF-8
-1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	User-Agent
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	Weather fetch failed: $msg
-1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	city
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	current
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	geo no match
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	https://api.open-meteo.com/v1/forecast
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	https://geocoding-api.open-meteo.com/v1/search?name=$name&count=1&language=en&format=json
-1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	https://ipapi.co/json/
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	is_day
-2	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	latitude
-2	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	longitude
+1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	latitude
+1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	longitude
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	name
-1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	region
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	results
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	temperature_2m
+1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	weather location not set
 1	log	app/src/main/java/tv/own/owntv/core/weather/WeatherRepository.kt	weather_code
 2	technical	app/src/main/java/tv/own/owntv/di/DataModule.kt	User-Agent
 1	file-path	app/src/main/java/tv/own/owntv/di/DataModule.kt	backgrounds
@@ -3517,7 +3512,7 @@
 1	protocol	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	exoplayer
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	focus_highlight
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	fonts
-1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	github.com/ahXN00/OwnTV
+1	url	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	github.com/labsfusionzipcatfish-rgb/avenlo-player
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_app
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_appearance
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_content_metadata
@@ -3541,7 +3536,6 @@
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_preview_sound
 1	preference-key	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	spine_foot
 1	preference-key	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	spine_head
-1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	t.me/owntvplayer
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_${tab.name}
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	theme
@@ -4477,6 +4471,7 @@
 1	log	app/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}
 1	file-path	app/src/main/java/tv/own/owntv/ui/components/BackgroundImageChooserDialog.kt	background_${System.currentTimeMillis()}.$ext
 1	file-path	app/src/main/java/tv/own/owntv/ui/components/BackgroundImageChooserDialog.kt	png
+1	compiler	app/src/main/java/tv/own/owntv/ui/components/BrandLockup.kt	UNUSED_PARAMETER
 1	performance	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusContainer
 1	performance	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusScale
 1	protocol	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	+18
