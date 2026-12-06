@@ -117,7 +117,9 @@ class OpenSubtitlesClient(
         val base = when {
             customServer.isNotBlank() -> customServer
             direct -> "https://$host"
-            else -> WORKER_BASE
+            // Avenlo: the upstream shared Worker is never used. Online subtitles need the user's own
+            // OpenSubtitles API key or server; without one the call fails like being offline.
+            else -> throw java.io.IOException("Online subtitles need your own OpenSubtitles API key")
         }
         val builder = Request.Builder()
             .url("$base/api/v1$pathAndQuery")
@@ -182,13 +184,13 @@ class OpenSubtitlesClient(
         private const val TAG = "OpenSubtitles"
 
         /** The maintainer's deployment of worker/opensub/ — holds the consumer key server-side. */
-        private const val WORKER_BASE = "https://my-owntv-opensub.xiannero.workers.dev"
+        private const val WORKER_BASE = "" // Avenlo: upstream shared server removed
 
         /** Standard upstream; login's base_url may switch a VIP account to vip-api (plan §5.4). */
         const val DEFAULT_HOST = "api.opensubtitles.com"
 
         /** OpenSubtitles requires an identifying UA; must match what the Worker sends upstream. */
-        private const val USER_AGENT = "OwnTV"
+        private const val USER_AGENT = "Avenlo"
 
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
     }

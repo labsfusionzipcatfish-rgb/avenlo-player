@@ -155,7 +155,6 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
     </plurals>
     <string name="settings_metadata_active_source">Actieve bron</string>
-    <string name="settings_metadata_shared_worker_description">Avenlo Worker · geen installatie</string>
     <string name="settings_metadata_connection">Verbinding</string>
     <string name="settings_metadata_remote_advanced">Geavanceerde TMDB-gegevens ophalen</string>
     <string name="settings_metadata_remote_advanced_description">Gebruik je eigen TMDB-API-sleutel of een zelfgehoste Worker in plaats van de gedeelde standaard.</string>
@@ -166,8 +165,6 @@
     <string name="settings_metadata_server_label">Server</string>
     <string name="settings_metadata_refills_label">Aangevuld om</string>
     <string name="settings_metadata_clear_advanced_title">Je eigen sleutel niet meer gebruiken?</string>
-    <string name="settings_metadata_clear_advanced_message">Je TMDB-API-sleutel en het adres van je eigen server worden van dit apparaat verwijderd, en Avenlo keert terug naar de ingebouwde gedeelde dienst met het dagelijkse deel.</string>
-    <string name="settings_metadata_fair_share">De ingebouwde metadatadienst wordt gedeeld door iedereen die Avenlo gebruikt, dus elk apparaat krijgt elke dag zijn eigen deel. Als je jouw deel opmaakt, pauzeren posters en beschrijvingen tot het weer wordt aangevuld — de informatie uit je eigen afspeellijst blijft gewoon werken. Je eigen TMDB-API-sleutel of server toevoegen heft de limiet op: het is gratis en een persoonlijke sleutel heeft praktisch geen limiet.</string>
     <string name="settings_metadata_limit_reached">Dagelijks metadatadeel op — voeg je eigen TMDB-sleutel toe via Instellingen → Metadata om deze limiet op te heffen.</string>
     <string name="settings_metadata_language">Taal van metagegevens</string>
     <string name="settings_metadata_language_description">Taal voor plots, genres en titels van TMDB. Velden die TMDB niet heeft vertaald blijven in het Engels. Details worden per taal gecachet, dus terugschakelen gaat direct.</string>
@@ -549,7 +546,6 @@
     <string name="settings_open_subtitles_api_key">OpenSubtitles applicatie-API-sleutel</string>
     <string name="settings_worker_server_url">Worker-/server-URL</string>
     <string name="settings_shared">Gedeeld</string>
-    <string name="settings_open_subtitles_access_priority">Laat beide leeg om de gedeelde Worker van Avenlo te gebruiken. Een eigen Worker-URL heeft voorrang op een directe API-sleutel. Accountsessies blijven profielspecifiek.</string>
     <string name="settings_remove_custom_access">Aangepaste toegang verwijderen</string>
     <string name="settings_audio">Audio</string>
     <string name="settings_preferred_audio_language">Voorkeurstaal voor audio</string>

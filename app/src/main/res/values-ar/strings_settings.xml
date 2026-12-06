@@ -159,7 +159,6 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
     </plurals>
     <string name="settings_metadata_active_source">المصدر النشط</string>
-    <string name="settings_metadata_shared_worker_description">Avenlo Worker · بدون إعداد</string>
     <string name="settings_metadata_connection">الاتصال</string>
     <string name="settings_metadata_remote_advanced">الحصول على بيانات TMDB المتقدمة</string>
     <string name="settings_metadata_remote_advanced_description">استخدم مفتاح TMDB API الخاص بك أو Worker مستضافًا بنفسك بدلًا من الافتراضي المشترك.</string>
@@ -170,8 +169,6 @@
     <string name="settings_metadata_server_label">الخادم</string>
     <string name="settings_metadata_refills_label">يتجدد في</string>
     <string name="settings_metadata_clear_advanced_title">هل تريد التوقف عن استخدام مفتاحك؟</string>
-    <string name="settings_metadata_clear_advanced_message">سيتم حذف مفتاح TMDB API وعنوان خادمك من هذا الجهاز، وسيعود Avenlo إلى الخدمة المشتركة المدمجة بحصتها اليومية.</string>
-    <string name="settings_metadata_fair_share">خدمة البيانات الوصفية المدمجة يشترك فيها جميع مستخدمي Avenlo، لذا يحصل كل جهاز على حصته الخاصة كل يوم. إذا استنفدت حصتك، تتوقف الملصقات والأوصاف مؤقتًا حتى تتجدد — وتظل معلومات قائمة التشغيل الخاصة بك تعمل كالمعتاد. إضافة مفتاح TMDB API الخاص بك أو خادمك تلغي هذا الحد: فهو مجاني، والمفتاح الشخصي لا حد له عمليًا.</string>
     <string name="settings_metadata_limit_reached">نفدت حصتك اليومية من البيانات الوصفية — أضف مفتاح TMDB الخاص بك من الإعدادات → البيانات الوصفية لإلغاء هذا الحد.</string>
     <string name="settings_metadata_language">لغة البيانات الوصفية</string>
     <string name="settings_metadata_language_description">لغة الملخصات والأنواع والعناوين من TMDB. الحقول التي لم يترجمها TMDB تبقى بالإنجليزية. يتم تخزين التفاصيل مؤقتًا لكل لغة، لذا فإن التبديل مرة أخرى فوري.</string>
@@ -557,7 +554,6 @@
     <string name="settings_open_subtitles_api_key">مفتاح API لتطبيق OpenSubtitles</string>
     <string name="settings_worker_server_url">عنوان Worker / الخادم</string>
     <string name="settings_shared">مشترك</string>
-    <string name="settings_open_subtitles_access_priority">اترك الحقلين فارغين لاستخدام Worker المشترك من Avenlo. عنوان Worker المخصص له أولوية على مفتاح API المباشر. جلسات الحساب تبقى خاصة بكل ملف شخصي.</string>
     <string name="settings_remove_custom_access">إزالة الوصول المخصص</string>
     <string name="settings_audio">الصوت</string>
     <string name="settings_preferred_audio_language">لغة الصوت المفضّلة</string>

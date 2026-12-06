@@ -70,19 +70,8 @@ class WeatherRepository(
      */
     private fun resolveLocation(manual: String): Triple<Double, Double, String> {
         val m = manual.trim()
-        if (m.isEmpty()) {
-            val locReq = Request.Builder()
-                .url("https://ipapi.co/json/")
-                .header("User-Agent", "OwnTV/1.0")
-                .build()
-            val locJson = http.newCall(locReq).execute().use { it.body.string() }
-            val loc = JSONObject(locJson)
-            return Triple(
-                loc.getDouble("latitude"),
-                loc.getDouble("longitude"),
-                loc.optString("city", loc.optString("region", "")),
-            )
-        }
+        // Avenlo: no IP-geolocation lookup. Weather only runs once the user types a city.
+        if (m.isEmpty()) throw IllegalStateException("weather location not set")
         // "lat,lon" — parse directly.
         val parts = m.split(",").mapNotNull { it.trim().toDoubleOrNull() }
         if (parts.size == 2) return Triple(parts[0], parts[1], m)

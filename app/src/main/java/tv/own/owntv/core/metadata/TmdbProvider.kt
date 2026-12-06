@@ -81,6 +81,8 @@ class TmdbProvider(
      * next 7 days. Only the shared default Worker is metered; a user's own key or server is not.
      */
     private suspend fun fetch(ep: Endpoint, url: String, label: String): String? {
+        // Avenlo: the upstream OwnTV shared Worker is never contacted. No own key/server = no lookup.
+        if (ep.metered) return null
         if (ep.metered && !budget.tryConsume()) {
             Log.w(TAG, "metadata allowance spent, skipping $label")
             return null
@@ -391,11 +393,11 @@ class TmdbProvider(
          *
          *  Behind a Cloudflare edge rule that refuses anything without the right `x-owntv-key`, so only
          *  a build that carries the key can use it. */
-        const val DEFAULT_WORKER_BASE = "https://tmdb.owntv.me"
+        const val DEFAULT_WORKER_BASE = "" // Avenlo: upstream shared server removed
 
         /** The original, unprotected address. Kept as the fallback for builds with no edge key — fork CI
          *  and fresh clones have no secret and would otherwise get a 403 for every lookup. */
-        const val LEGACY_WORKER_BASE = "https://owntv-tmdb-meta.xiannero.workers.dev"
+        const val LEGACY_WORKER_BASE = "" // Avenlo: upstream shared server removed
 
         /** Protected base when this build carries the edge key, the open legacy one when it does not. */
         fun defaultWorkerBase(): String =
