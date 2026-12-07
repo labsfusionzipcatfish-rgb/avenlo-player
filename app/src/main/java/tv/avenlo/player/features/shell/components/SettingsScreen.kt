@@ -221,6 +221,7 @@ fun SettingsScreen(
     var showClearHistory by remember { mutableStateOf(false) }
     var showAnimations by remember { mutableStateOf(false) }
     var showStartup by remember { mutableStateOf(false) }
+    var showSleepTimer by remember { mutableStateOf(false) }
     var showStartupChannelPicker by remember { mutableStateOf(false) }
     var showErrorLog by remember { mutableStateOf(false) }
     var showAfrWarning by remember { mutableStateOf(false) }
@@ -262,6 +263,7 @@ fun SettingsScreen(
     val clearHistoryRowFocus = remember { FocusRequester() }
     val animationsRowFocus = remember { FocusRequester() }
     val startupRowFocus = remember { FocusRequester() }
+    val sleepRowFocus = remember { FocusRequester() }
     val errorLogRowFocus = remember { FocusRequester() }
     val livePreviewQuickFocus = remember { FocusRequester() }
     val ambientGlowRowFocus = remember { FocusRequester() }
@@ -330,6 +332,32 @@ fun SettingsScreen(
     }
     val weatherEnabled by settingsVm.weatherEnabled.collectAsStateWithLifecycle()
     val startupMode by settingsVm.startupMode.collectAsStateWithLifecycle()
+    // Avenlo: start on boot (device setting, SharedPreferences) and the in-memory sleep timer.
+    val bootContext = LocalContext.current
+    val startOnBoot by remember { tv.avenlo.player.core.boot.BootStart.enabled(bootContext) }.collectAsStateWithLifecycle()
+    val sleepEndsAt by tv.avenlo.player.core.sleep.SleepTimer.endsAt.collectAsStateWithLifecycle()
+    val sleepNow by androidx.compose.runtime.produceState(System.currentTimeMillis(), sleepEndsAt) {
+        while (sleepEndsAt != 0L) {
+            value = System.currentTimeMillis()
+            kotlinx.coroutines.delay(15_000L)
+        }
+    }
+    val sleepLeft = if (sleepEndsAt == 0L) 0 else ((sleepEndsAt - sleepNow + 59_999L) / 60_000L).toInt().coerceAtLeast(0)
+    val toggleStartOnBoot: () -> Unit = {
+        val on = !startOnBoot
+        tv.avenlo.player.core.boot.BootStart.setEnabled(bootContext, on)
+        if (on && !tv.avenlo.player.core.boot.BootStart.canOpenFromBackground(bootContext)) {
+            // Android 10+: without "Display over other apps" the boot receiver may not open the app.
+            val opened = runCatching {
+                bootContext.startActivity(tv.avenlo.player.core.boot.BootStart.overlayPermissionIntent(bootContext))
+            }.isSuccess
+            android.widget.Toast.makeText(
+                bootContext,
+                bootContext.getString(if (opened) R.string.settings_start_on_boot_permission else R.string.settings_start_on_boot_unsupported),
+                android.widget.Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
     val startupChannel by settingsVm.startupChannel.collectAsStateWithLifecycle()
     val startupChannelQuery by settingsVm.startupChannelQuery.collectAsStateWithLifecycle()
     val startupChannelResults by settingsVm.startupChannelResults.collectAsStateWithLifecycle()
@@ -503,6 +531,14 @@ fun SettingsScreen(
             chip = stringResource(if (updateCheckOnStart) R.string.common_on else R.string.common_off),
             chipTone = if (updateCheckOnStart) TileTone.PRIMARY else TileTone.SECONDARY,
             onClick = { settingsVm.setUpdateCheckOnStart(!updateCheckOnStart) },
+        ),
+        RootRow(
+            "quick_sleep_timer", TileTone.SECONDARY, AvenloIcon.HISTORY,
+            title = stringResource(R.string.settings_sleep_timer),
+            chip = if (sleepLeft > 0) stringResource(R.string.settings_sleep_timer_left, sleepLeft) else stringResource(R.string.common_off),
+            chipTone = if (sleepLeft > 0) TileTone.PRIMARY else TileTone.SECONDARY,
+            focus = sleepRowFocus,
+            onClick = { saveScroll(); dialogReturn = sleepRowFocus; showSleepTimer = true },
         ),
         RootGroup("group_profile", stringResource(R.string.settings_profile_group), AvenloIcon.PERSON, stringResource(R.string.settings_group_summary_profile)),
         RootRow(
@@ -766,6 +802,13 @@ fun SettingsScreen(
             chipTone = TileTone.PRIMARY,
             focus = startupRowFocus,
             onClick = { saveScroll(); dialogReturn = startupRowFocus; showStartup = true },
+        ),
+        RootRow(
+            "start_on_boot", TileTone.SECONDARY, AvenloIcon.POWER,
+            title = stringResource(R.string.settings_start_on_boot), desc = stringResource(R.string.settings_start_on_boot_description),
+            chip = stringResource(if (startOnBoot) R.string.common_on else R.string.common_off),
+            chipTone = if (startOnBoot) TileTone.PRIMARY else TileTone.SECONDARY,
+            onClick = toggleStartOnBoot,
         ),
         RootRow(
             "check_updates", TileTone.PRIMARY, AvenloIcon.REFRESH,
@@ -1055,6 +1098,10 @@ fun SettingsScreen(
             SettingsSearchEntry(stringResource(R.string.settings_group_network), stringResource(R.string.settings_dns), stringResource(R.string.settings_search_keywords_dns), AvenloIcon.DNS, TileTone.SECONDARY) { open(SettingsTab.DNS) },
             SettingsSearchEntry(stringResource(R.string.settings_group_app), stringResource(R.string.settings_app_startup), stringResource(R.string.settings_search_keywords_startup), AvenloIcon.POWER, TileTone.SECONDARY,
                 chip = startupLabel(startupMode)) { saveScroll(); dialogReturn = searchFieldFocus; showStartup = true },
+            SettingsSearchEntry(stringResource(R.string.settings_group_app), stringResource(R.string.settings_start_on_boot), stringResource(R.string.settings_search_keywords_boot), AvenloIcon.POWER, TileTone.SECONDARY,
+                chip = stringResource(if (startOnBoot) R.string.common_on else R.string.common_off), chipTone = if (startOnBoot) TileTone.PRIMARY else TileTone.SECONDARY, showChevron = false) { toggleStartOnBoot() },
+            SettingsSearchEntry(stringResource(R.string.settings_group_quick), stringResource(R.string.settings_sleep_timer), stringResource(R.string.settings_search_keywords_sleep), AvenloIcon.HISTORY, TileTone.SECONDARY,
+                chip = if (sleepLeft > 0) stringResource(R.string.settings_sleep_timer_left, sleepLeft) else stringResource(R.string.common_off)) { saveScroll(); dialogReturn = searchFieldFocus; showSleepTimer = true },
             SettingsSearchEntry(stringResource(R.string.settings_group_app), stringResource(R.string.settings_check_updates), stringResource(R.string.settings_search_keywords_updates), AvenloIcon.REFRESH, TileTone.PRIMARY,
                 chip = "v${tv.avenlo.player.BuildConfig.VERSION_NAME}") { saveScroll(); dialogReturn = searchFieldFocus; showUpdate = true },
             SettingsSearchEntry(stringResource(R.string.settings_group_app), stringResource(R.string.settings_update_startup), stringResource(R.string.settings_search_keywords_update_auto), AvenloIcon.REFRESH, TileTone.SECONDARY,
@@ -1391,6 +1438,17 @@ fun SettingsScreen(
                 }
             },
             onDismiss = { showStartup = false },
+        )
+    }
+    if (showSleepTimer) {
+        tv.avenlo.player.features.settings.PickerDialog(
+            title = stringResource(R.string.settings_sleep_timer_dialog),
+            options = tv.avenlo.player.core.sleep.SleepTimer.OPTIONS.map { minutes ->
+                minutes.toString() to if (minutes == 0) stringResource(R.string.common_off) else stringResource(R.string.settings_sleep_timer_option, minutes)
+            },
+            selected = if (sleepLeft == 0) "0" else "",
+            onSelect = { tv.avenlo.player.core.sleep.SleepTimer.set(it.toInt()); showSleepTimer = false },
+            onDismiss = { showSleepTimer = false },
         )
     }
     if (showStartupChannelPicker) {

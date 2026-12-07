@@ -265,4 +265,7 @@
     <string name="common_qr_code_companion_url">QR code for the companion URL</string>
 
     <!-- Display-only brand fragments. They intentionally live in donottranslate.xml instead. -->
+
+    <!-- Avenlo: sleep timer -->
+    <string name="sleep_timer_warning">Sleep timer: Avenlo closes in 1 minute</string>
 </resources>

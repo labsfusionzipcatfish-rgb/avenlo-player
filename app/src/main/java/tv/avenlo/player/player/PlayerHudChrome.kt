@@ -394,6 +394,15 @@ internal fun BottomBar(
                 // Aspect/zoom works in every mode now — direct mode resizes the surface view itself
                 // (see MpvVideoSurface), GL mode scales internally.
                 CtrlButton(AvenloIcon.ASPECT, active = zoomMode != ZoomMode.FIT, label = stringResource(R.string.player_tool_aspect)) { onOpenDialog(HudDialog.ZOOM) }
+                // Avenlo sleep timer: each press steps Off → 15 → 30 → 45 → 60 → 90 → 120 min → Off.
+                // Lit while running; the label (shown on focus) carries the minutes left.
+                val sleepEnd by tv.avenlo.player.core.sleep.SleepTimer.endsAt.collectAsStateWithLifecycle()
+                val sleepLeft = if (sleepEnd == 0L) 0 else tv.avenlo.player.core.sleep.SleepTimer.remainingMinutes()
+                CtrlButton(
+                    AvenloIcon.HISTORY,
+                    active = sleepLeft > 0,
+                    label = if (sleepLeft > 0) stringResource(R.string.player_tool_sleep_on, sleepLeft) else stringResource(R.string.player_tool_sleep),
+                ) { tv.avenlo.player.core.sleep.SleepTimer.cycle() }
                 if (onPip != null) CtrlButton(AvenloIcon.PIP, label = stringResource(R.string.player_tool_mini)) { onPip() }
                 if (onAudioMode != null) CtrlButton(AvenloIcon.HEADPHONES, label = stringResource(R.string.player_tool_audio_only)) { onAudioMode() }
                 // Stream technical info (codec/res/HDR/bitrate/decoder/audio/buffer) — toggles the overlay.

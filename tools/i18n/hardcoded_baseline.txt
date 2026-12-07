@@ -180,13 +180,15 @@
 1	app/src/main/java/tv/avenlo/player/core/database/entity/UserDataEntities.kt	custom_category_members
 1	app/src/main/java/tv/avenlo/player/core/database/entity/UserDataEntities.kt	itemId
 2	app/src/main/java/tv/avenlo/player/core/database/entity/UserDataEntities.kt	mediaType
+1	app/src/main/java/tv/avenlo/player/core/metadata/AvenloClientId.kt	\0
+1	app/src/main/java/tv/avenlo/player/core/metadata/AvenloClientId.kt	%02x
+1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	avenlo_metadata_budget
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	day_count
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	day_start
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	hour_count
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	hour_start
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	minute_count
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	minute_start
-1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataBudget.kt	avenlo_metadata_budget
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataCast.kt	n
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataCast.kt	null
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataCast.kt	p
@@ -196,8 +198,6 @@
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataRepository.kt	$TYPE_MOVIE:$lang:$tmdbId
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataRepository.kt	$TYPE_TV:$lang:$tmdbId
 1	app/src/main/java/tv/avenlo/player/core/metadata/MetadataRepository.kt	$TYPE_TV:$lang:$tvId:s${season}e$episode
-1	app/src/main/java/tv/avenlo/player/core/metadata/AvenloClientId.kt	\0
-1	app/src/main/java/tv/avenlo/player/core/metadata/AvenloClientId.kt	%02x
 1	app/src/main/java/tv/avenlo/player/core/metadata/TmdbProvider.kt	&api_key=
 1	app/src/main/java/tv/avenlo/player/core/metadata/TmdbProvider.kt	,
 1	app/src/main/java/tv/avenlo/player/core/metadata/TmdbProvider.kt	TMDB $label failed: ${it.message}
@@ -317,21 +317,6 @@
 1	app/src/main/java/tv/avenlo/player/features/shell/ShellViewModel.kt	\0
 1	app/src/main/java/tv/avenlo/player/features/shell/components/MediaDetailsScreen.kt	\0
 6	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	#
-3	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	\0
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	Content-Type
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	HLS
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	MPEG-TS
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	body="$failureText"
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	decoder failed before first frame (${error.errorCodeName}) — rebuilding the decoder and retrying once
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	decoder rebuild failed: ${it.message}
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	default User-Agent refused — retrying once as ${HttpClient.FALLBACK_USER_AGENT}
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	html
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	provider refused the default User-Agent — retrying as ${HttpClient.FALLBACK_USER_AGENT}
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	stream didn't open — trying the ${alt.substringBefore('?').substringAfterLast('.')} form of this channel
-1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	trying alternate format: ${HttpClient.redactUrl(alt)}
-4	app/src/main/java/tv/avenlo/player/player/LiveStreamQuirks.kt	.m3u8
-3	app/src/main/java/tv/avenlo/player/player/LiveStreamQuirks.kt	.ts
-1	app/src/main/java/tv/avenlo/player/player/MpvVideoSurface.kt	DEPRECATION
 1	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	#00000000
 1	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	#FFFFFFFF
 1	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	HLS
@@ -347,6 +332,21 @@
 2	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	sub-back-color
 2	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	sub-color
 2	app/src/main/java/tv/avenlo/player/player/AvenloPlayer.kt	sub-pos
+3	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	\0
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	Content-Type
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	HLS
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	MPEG-TS
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	body="$failureText"
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	decoder failed before first frame (${error.errorCodeName}) — rebuilding the decoder and retrying once
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	decoder rebuild failed: ${it.message}
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	default User-Agent refused — retrying once as ${HttpClient.FALLBACK_USER_AGENT}
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	html
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	provider refused the default User-Agent — retrying as ${HttpClient.FALLBACK_USER_AGENT}
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	stream didn't open — trying the ${alt.substringBefore('?').substringAfterLast('.')} form of this channel
+1	app/src/main/java/tv/avenlo/player/player/LivePreviewEngine.kt	trying alternate format: ${HttpClient.redactUrl(alt)}
+4	app/src/main/java/tv/avenlo/player/player/LiveStreamQuirks.kt	.m3u8
+3	app/src/main/java/tv/avenlo/player/player/LiveStreamQuirks.kt	.ts
+1	app/src/main/java/tv/avenlo/player/player/MpvVideoSurface.kt	DEPRECATION
 1	app/src/main/java/tv/avenlo/player/player/PlayerDiagnostics.kt	\0
 1	app/src/main/java/tv/avenlo/player/player/PlayerDiagnostics.kt	429
 1	app/src/main/java/tv/avenlo/player/player/PlayerDiagnostics.kt	458
@@ -355,12 +355,12 @@
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	$trigger visible=${next.visible} source=${next.source} displayH=$displayHeight
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	Avenlo-IME
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	attach
+1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	avenlo_ime_calibration
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	dismissed
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	hidden
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	insets
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	keyboardTop=${next.keyboardTopPx} obscured=${next.obscuredBottomPx}
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	keyboard_height_px
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	layout
-1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	avenlo_ime_calibration
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	poll
 1	app/src/main/java/tv/avenlo/player/ui/components/TvImeMetrics.kt	requested

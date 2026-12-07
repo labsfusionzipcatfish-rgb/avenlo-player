@@ -9,6 +9,9 @@ import android.util.Log
 import android.view.WindowManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.collectLatest
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -83,6 +86,7 @@ class MainActivity : ComponentActivity() {
          * strictly less work than before.
          */
         private const val SPLASH_TIMEOUT_MS = 2_000L
+        private const val SLEEP_WARNING_MS = 60_000L
     }
 
     /**
@@ -169,11 +173,36 @@ class MainActivity : ComponentActivity() {
         return error
     }
 
+    /**
+     * Sleep timer: one minute before the end a toast warns the viewer, then playback stops and the
+     * app closes. Setting a new time (or turning it off) restarts this wait via collectLatest.
+     */
+    private fun watchSleepTimer() {
+        lifecycleScope.launch {
+            tv.avenlo.player.core.sleep.SleepTimer.endsAt.collectLatest { end ->
+                if (end == 0L) return@collectLatest
+                val warnIn = end - SLEEP_WARNING_MS - System.currentTimeMillis()
+                if (warnIn > 0) {
+                    kotlinx.coroutines.delay(warnIn)
+                    android.widget.Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.sleep_timer_warning),
+                        android.widget.Toast.LENGTH_LONG,
+                    ).show()
+                }
+                kotlinx.coroutines.delay((end - System.currentTimeMillis()).coerceAtLeast(0L))
+                tv.avenlo.player.core.sleep.SleepTimer.cancel()
+                finishAndRemoveTask()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // ST3 — must be installed BEFORE super.onCreate() per the library's contract. It also applies
         // postSplashScreenTheme (Theme.Avenlo), so the activity ends up in the same theme as before.
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        watchSleepTimer()
         val splashDeadline = SystemClock.uptimeMillis() + SPLASH_TIMEOUT_MS
         splash.setKeepOnScreenCondition { !contentReady && SystemClock.uptimeMillis() < splashDeadline }
         pendingDeepLink = LauncherDeepLink.parse(intent.data)

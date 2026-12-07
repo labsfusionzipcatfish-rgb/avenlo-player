@@ -2143,4 +2143,17 @@ Resync and remove missing titles also allows removing titles the provider no lon
     <string name="settings_glass_full_transparency_description">Disables the automatic readability floor for the clearest possible glass.</string>
     <string name="settings_glass_depth_title">Depth &amp; shadows</string>
     <string name="settings_glass_depth_description">Enables focus-travel lighting, subtle parallax and depth movement.</string>
+
+    <!-- Avenlo: start on boot and sleep timer -->
+    <string name="settings_start_on_boot">Start on boot</string>
+    <string name="settings_start_on_boot_description">Open Avenlo automatically when the device turns on</string>
+    <string name="settings_start_on_boot_permission">Allow Avenlo to display over other apps so it can open at startup</string>
+    <string name="settings_start_on_boot_unsupported">This device doesn\'t let apps open themselves at startup</string>
+    <string name="settings_search_keywords_boot">boot startup autostart power on turn on automatically</string>
+    <string name="settings_sleep_timer">Sleep timer</string>
+    <string name="settings_sleep_timer_description">Stop playback and close Avenlo after a set time</string>
+    <string name="settings_sleep_timer_dialog">Close Avenlo in</string>
+    <string name="settings_sleep_timer_option"><xliff:g id="minutes">%1$d</xliff:g> min</string>
+    <string name="settings_sleep_timer_left"><xliff:g id="minutes">%1$d</xliff:g> min left</string>
+    <string name="settings_search_keywords_sleep">sleep timer off close bedtime</string>
 </resources>
