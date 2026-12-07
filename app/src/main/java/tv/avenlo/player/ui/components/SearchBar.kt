@@ -132,6 +132,7 @@ fun SearchBar(
                 shape = shape,
             )
             .focusRequester(pillFocus)
+            .startEditingOnTouch { editing = true }
             .clickable(interactionSource = interaction, indication = null) { editing = true },
         contentAlignment = Alignment.CenterStart,
     ) {

@@ -1,5 +1,9 @@
 package tv.avenlo.player.ui.components
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -52,6 +56,21 @@ import tv.avenlo.player.ui.theme.GlassSurface
 import tv.avenlo.player.ui.theme.LocalGlass
 import tv.avenlo.player.ui.theme.AvenloTheme
 import tv.avenlo.player.ui.theme.glass
+
+/**
+ * Touch screens: a finger tap lands on the inner text field first, which ignores it while the field
+ * is not in edit mode (canFocus = false) and swallows the tap, so the outer clickable never ran and
+ * the keyboard never opened on phones. Watching the first touch in the Initial pass lets the parent
+ * switch into edit mode before the child sees it, without consuming the event. The remote's OK key
+ * still goes through the normal clickable.
+ */
+internal fun Modifier.startEditingOnTouch(onTouch: () -> Unit): Modifier =
+    this.pointerInput(Unit) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            onTouch()
+        }
+    }
 
 /**
  * A remote-friendly single-line text field, TV-style and two-stage: D-pad focus only *highlights*
@@ -159,6 +178,7 @@ fun AvenloTextField(
                     .weight(1f)
                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                     .focusRequester(pillFocus)
+                    .startEditingOnTouch { editing = true }
                     .clickable(interactionSource = interaction, indication = null) { editing = true },
             ) {
                 BasicTextField(
