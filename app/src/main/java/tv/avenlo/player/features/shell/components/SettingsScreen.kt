@@ -343,6 +343,8 @@ fun SettingsScreen(
         }
     }
     val sleepLeft = if (sleepEndsAt == 0L) 0 else ((sleepEndsAt - sleepNow + 59_999L) / 60_000L).toInt().coerceAtLeast(0)
+    val bootPermissionMsg = stringResource(R.string.settings_start_on_boot_permission)
+    val bootUnsupportedMsg = stringResource(R.string.settings_start_on_boot_unsupported)
     val toggleStartOnBoot: () -> Unit = {
         val on = !startOnBoot
         tv.avenlo.player.core.boot.BootStart.setEnabled(bootContext, on)
@@ -353,7 +355,7 @@ fun SettingsScreen(
             }.isSuccess
             android.widget.Toast.makeText(
                 bootContext,
-                bootContext.getString(if (opened) R.string.settings_start_on_boot_permission else R.string.settings_start_on_boot_unsupported),
+                if (opened) bootPermissionMsg else bootUnsupportedMsg,
                 android.widget.Toast.LENGTH_LONG,
             ).show()
         }
