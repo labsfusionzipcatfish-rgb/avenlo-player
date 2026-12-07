@@ -798,17 +798,18 @@ private fun KindChip(label: String, selected: Boolean, modifier: Modifier, onCli
         onClick = onClick,
         modifier = modifier,
         selected = selected,
-        shape = RoundedCornerShape(14.dp),
+        // Avenlo: pill buttons; the chosen type is Olive with Coal text, the others Brown.
+        shape = RoundedCornerShape(50),
         focusedContainerColor = colors.surfaceContainerHighest,
         unfocusedContainerColor = colors.surfaceContainerHigh,
-        selectedContainerColor = colors.primaryContainer,
+        selectedContainerColor = colors.primary,
         contentAlignment = Alignment.Center,
         surface = GlassSurface.CARDS,
     ) { _ ->
         Text(
-            label,
+            label.uppercase(),
             style = MaterialTheme.typography.titleMedium,
-            color = if (selected) colors.onPrimaryContainer else colors.onSurface,
+            color = if (selected) colors.onPrimary else colors.onSurface,
             modifier = Modifier.padding(vertical = 14.dp),
         )
     }
