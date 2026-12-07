@@ -260,6 +260,8 @@
 1	app/src/main/java/tv/avenlo/player/features/customize/MoveToCategoryDialog.kt	☐
 1	app/src/main/java/tv/avenlo/player/features/customize/MoveToCategoryDialog.kt	☑
 1	app/src/main/java/tv/avenlo/player/features/epg/EpgScreen.kt	ALL
+1	app/src/main/java/tv/avenlo/player/features/home/AvenloHubScreen.kt	\0
+1	app/src/main/java/tv/avenlo/player/features/home/AvenloHubScreen.kt	0
 2	app/src/main/java/tv/avenlo/player/features/live/LiveViewModel.kt	CUSTOM:
 1	app/src/main/java/tv/avenlo/player/features/live/LiveViewModel.kt	CUSTOM:$id
 1	app/src/main/java/tv/avenlo/player/features/live/LiveViewModel.kt	ExoPlayer error before first frame: ${info?.raw ?: previewEngine.error.value}
@@ -313,7 +315,7 @@
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_center
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_left
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_right
-1	app/src/main/java/tv/avenlo/player/features/shell/AvenloShell.kt	\0
+2	app/src/main/java/tv/avenlo/player/features/shell/AvenloShell.kt	\0
 1	app/src/main/java/tv/avenlo/player/features/shell/ShellViewModel.kt	\0
 1	app/src/main/java/tv/avenlo/player/features/shell/components/MediaDetailsScreen.kt	\0
 6	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	#

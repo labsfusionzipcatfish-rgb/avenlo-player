@@ -345,7 +345,8 @@ class MainActivity : ComponentActivity() {
                 // scoped, independent of a background image. With a photo the glass frosts it; without one,
                 // panels are translucent over the solid app background (a subtler layered look). The bg
                 // image is a separate, optional layer rendered below the shell only when a path is set.
-                val glassActive = glassConfig.enabled
+                // Avenlo: solid panels only (one look), so the translucent glass effect stays off.
+                val glassActive = false
                 val effectiveGlass = glassConfig.copy(
                     scope = if (glassActive) glassConfig.scope else emptySet(),
                     hasBackdrop = bgImagePath.isNotBlank(),

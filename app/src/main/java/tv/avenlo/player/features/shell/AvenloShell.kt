@@ -61,6 +61,7 @@ import tv.avenlo.player.features.update.UpdateStatusToast
 import tv.avenlo.player.features.downloads.DownloadsScreen
 import tv.avenlo.player.features.epg.EpgScreen
 import tv.avenlo.player.features.home.HomeScreen
+import tv.avenlo.player.features.home.AvenloHubScreen
 import tv.avenlo.player.features.home.HomeViewModel
 import tv.avenlo.player.features.live.LiveKey
 import tv.avenlo.player.features.live.LiveScreen
@@ -160,6 +161,11 @@ fun AvenloShell(
     var playerMode by remember { mutableStateOf(PlayerMode.NONE) }
     // Deep-link: the Guide's "Add EPG" button switches to Settings and opens EPG Sources → add.
     var openEpgAdd by remember { mutableStateOf(false) }
+    // Home "Add playlist": Settings opens straight on Playlists' add form.
+    var openSourceAdd by remember { mutableStateOf(false) }
+    val hubSettingsVm: tv.avenlo.player.features.settings.SettingsViewModel = org.koin.androidx.compose.koinViewModel()
+    val hubContext = androidx.compose.ui.platform.LocalContext.current
+    val hubReloadingMsg = stringResource(R.string.hub_reloading)
     // One-shot: set when leaving the player so the returning browse screen re-focuses the item you played.
     var restoreFocus by remember { mutableStateOf(false) }
     var restoreTrendingSearchFocus by remember { mutableStateOf(false) }
@@ -332,6 +338,8 @@ fun AvenloShell(
     val startupChannelUnavailable = androidx.compose.ui.res.stringResource(tv.avenlo.player.R.string.settings_startup_channel_unavailable)
     LaunchedEffect(Unit) {
         if (playerMode != PlayerMode.NONE) return@LaunchedEffect
+        // Avenlo: a start from "Start on boot" always lands on the home screen.
+        if (tv.avenlo.player.core.boot.BootStart.consumeBootLaunch()) return@LaunchedEffect
         val pid = resumeSettings.activeProfileId.first()
         when (resumeSettings.startupMode(pid).first()) {
             tv.avenlo.player.features.settings.data.StartupMode.LAST_CHANNEL -> {
@@ -633,7 +641,10 @@ fun AvenloShell(
             showAvatarPicker -> showAvatarPicker = false
             showPlaylistPicker -> showPlaylistPicker = false
             showExit -> showExit = false
-            focusedLayer == ShellLayer.SIDEBAR -> showExit = true
+            // Avenlo: the home screen is the hub. Back there asks to exit; Back from a section's
+            // navigation goes home instead of straight to the exit prompt.
+            selectedSection == MainSection.HOME -> showExit = true
+            focusedLayer == ShellLayer.SIDEBAR -> onSelectSection(MainSection.HOME)
             else -> runCatching { sidebarFocus.requestFocus() }
         }
     }
@@ -758,6 +769,30 @@ fun AvenloShell(
                 .focusGroup(),
         ) {
           if (isOffline) OfflineBanner()
+          if (selectedSection == MainSection.HOME) {
+            // Avenlo home screen: full screen, no side menu or top bar.
+            AvenloHubScreen(
+                playlistName = playlists.firstOrNull { it.id == activePlaylistId }?.name,
+                onLiveTv = { onSelectSection(MainSection.LIVE_TV) },
+                onMovies = { onSelectSection(MainSection.MOVIES) },
+                onSeries = { onSelectSection(MainSection.SERIES) },
+                onGuide = { onSelectSection(MainSection.EPG) },
+                onAddPlaylist = { openSourceAdd = true; onSelectSection(MainSection.SETTINGS) },
+                onSettings = { onSelectSection(MainSection.SETTINGS) },
+                onChangePlaylist = { showPlaylistPicker = true },
+                onReload = {
+                    playlists.firstOrNull { it.id == activePlaylistId }?.let { src ->
+                        hubSettingsVm.resync(src)
+                        android.widget.Toast.makeText(hubContext, hubReloadingMsg, android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onExit = { showExit = true },
+                onSearch = { searchVm.setQuery(""); trendingSearchActive = false; onSelectSection(MainSection.SEARCH) },
+                onDownloads = { onSelectSection(MainSection.DOWNLOADS) },
+                modifier = Modifier.weight(1f).fillMaxWidth()
+                    .onFocusChanged { if (it.hasFocus) focusedLayer = ShellLayer.CONTENT },
+            )
+          } else
           Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
             Sidebar(
                 selected = selectedSection,
@@ -885,6 +920,8 @@ fun AvenloShell(
                             onOpenPlaylist = { /* Phase 6: open setup/playlist */ },
                             openEpgAdd = openEpgAdd,
                             onEpgAddConsumed = { openEpgAdd = false },
+                            openSourceAdd = openSourceAdd,
+                            onSourceAddConsumed = { openSourceAdd = false },
                             modifier = Modifier
                                 .fillMaxSize()
                                 .onFocusChanged { if (it.hasFocus) focusedLayer = ShellLayer.CONTENT }

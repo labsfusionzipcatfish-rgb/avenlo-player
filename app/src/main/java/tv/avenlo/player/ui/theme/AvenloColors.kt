@@ -216,3 +216,58 @@ fun ownTvColors(
 }
 
 val LocalAvenloColors = staticCompositionLocalOf { ownTvColors(isDark = true, accent = AccentColor.AMBER) }
+
+/**
+ * Avenlo's one and only look: Coal, Brown, Olive and White. Theme mode, accent presets, custom
+ * accents and focus colours are not offered, so every screen draws from this single palette.
+ *   Coal  #242224 – background
+ *   Brown #46413C – tiles, rows, fields, panels
+ *   Olive #8F9289 – selected item / primary actions / secondary text on Coal
+ *   White #F4F4F4 – text, icons and the remote's focus ring
+ */
+object AvenloPalette {
+    val Coal = Color(0xFF242224)
+    val CoalDeep = Color(0xFF1B1A1B)
+    val CoalRaised = Color(0xFF302D2D)
+    val Brown = Color(0xFF46413C)
+    val BrownRaised = Color(0xFF524C46)
+    val Olive = Color(0xFF8F9289)
+    val White = Color(0xFFF4F4F4)
+    /** Secondary text on Brown: White softened, still above 4.5:1 there. */
+    val SoftWhite = Color(0xFFCFCDCA)
+    val Line = Color(0xFF5A544E)
+}
+
+fun avenloColors(): AvenloColors = with(AvenloPalette) {
+    AvenloColors(
+        isDark = true,
+        background = Coal,
+        surface = Coal,
+        surfaceContainerLowest = CoalDeep,
+        surfaceContainerLow = CoalRaised,
+        surfaceContainer = CoalRaised,
+        surfaceContainerHigh = Brown,
+        surfaceContainerHighest = BrownRaised,
+        onSurface = White,
+        onSurfaceVariant = SoftWhite,
+        outline = Olive,
+        outlineVariant = Line,
+        primary = Olive,
+        onPrimary = Coal,
+        primaryContainer = Brown,
+        onPrimaryContainer = White,
+        secondary = Olive,
+        onSecondary = Coal,
+        secondaryContainer = Brown,
+        onSecondaryContainer = White,
+        tertiary = Olive,
+        onTertiary = Coal,
+        tertiaryContainer = Brown,
+        onTertiaryContainer = White,
+        focusBorder = White,
+        focusGlow = White.copy(alpha = 0.35f),
+        favorite = White,
+        accentOnVideo = Olive,
+        onAccentOnVideo = Coal,
+    )
+}

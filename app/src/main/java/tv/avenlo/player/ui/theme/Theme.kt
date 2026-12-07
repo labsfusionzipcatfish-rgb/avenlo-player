@@ -93,25 +93,16 @@ fun AvenloTheme(
     popupSizePercent: Int = PopupSizeScale.DEFAULT,
     content: @Composable () -> Unit,
 ) {
-    val useDark = when (themeMode) {
-        ThemeMode.DARK -> true
-        ThemeMode.LIGHT -> false
-        ThemeMode.SYSTEM -> systemInDarkTheme
-    }
-
-    val colors = ownTvColors(
-        isDark = useDark,
-        accent = accent,
-        customAccent = customAccent,
-        focusHighlight = focusHighlight,
-    )
+    // Avenlo has one look. The theme/accent/focus arguments are kept for call-site compatibility
+    // but no longer change anything: every screen uses the fixed Coal/Brown/Olive/White palette.
+    val colors = avenloColors()
 
     CompositionLocalProvider(
         LocalAvenloColors provides colors,
-        LocalThemeMode provides themeMode,
+        LocalThemeMode provides ThemeMode.DARK,
         LocalFocusBorderWidth provides focusBorderWidthDp.dp,
         LocalAnimationLevel provides animationLevel,
-        LocalMainFontFamily provides mainFontFamily.asComposeFamily(),
+        LocalMainFontFamily provides AvenloFont,
         LocalPopupFontFamily provides popupFontFamily.asComposeFamily(),
         LocalPopupFontScaleFactor provides PopupFontScale.factor(popupFontSizePercent),
         LocalPopupSizeScaleFactor provides PopupSizeScale.factor(popupSizePercent),
@@ -123,6 +114,14 @@ fun AvenloTheme(
         )
     }
 }
+
+/** Avenlo's typeface, Montserrat (SIL OFL 1.1; licence in assets/licenses). */
+val AvenloFont: androidx.compose.ui.text.font.FontFamily = androidx.compose.ui.text.font.FontFamily(
+    androidx.compose.ui.text.font.Font(tv.avenlo.player.R.font.montserrat_regular, androidx.compose.ui.text.font.FontWeight.Normal),
+    androidx.compose.ui.text.font.Font(tv.avenlo.player.R.font.montserrat_medium, androidx.compose.ui.text.font.FontWeight.Medium),
+    androidx.compose.ui.text.font.Font(tv.avenlo.player.R.font.montserrat_semibold, androidx.compose.ui.text.font.FontWeight.SemiBold),
+    androidx.compose.ui.text.font.Font(tv.avenlo.player.R.font.montserrat_bold, androidx.compose.ui.text.font.FontWeight.Bold),
+)
 
 /** Convenience accessor: `AvenloTheme.colors.focusBorder`. */
 object AvenloTheme {

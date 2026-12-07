@@ -437,7 +437,8 @@ class ShellViewModel(
         visibleSections
             .onEach { visible ->
                 val current = _selectedSection.value
-                if (current in visible || current == MainSection.SETTINGS || current == MainSection.SEARCH) return@onEach
+                // Avenlo: HOME is the hub screen and is never hidden.
+                if (current in visible || current == MainSection.HOME || current == MainSection.SETTINGS || current == MainSection.SEARCH) return@onEach
                 _selectedSection.value = MainSection.browseOrder.firstOrNull { it in visible } ?: MainSection.SETTINGS
             }
             .launchIn(viewModelScope)

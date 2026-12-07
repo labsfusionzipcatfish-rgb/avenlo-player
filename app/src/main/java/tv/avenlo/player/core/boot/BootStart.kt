@@ -28,6 +28,11 @@ object BootStart {
     private val state = MutableStateFlow(false)
     @Volatile private var loaded = false
 
+    /** Set by [BootReceiver] just before it opens the app; read once so a boot start lands on Home. */
+    private val bootLaunch = java.util.concurrent.atomic.AtomicBoolean(false)
+    fun markBootLaunch() = bootLaunch.set(true)
+    fun consumeBootLaunch(): Boolean = bootLaunch.getAndSet(false)
+
     fun enabled(context: Context): StateFlow<Boolean> {
         if (!loaded) {
             state.value = isEnabled(context)
@@ -60,6 +65,7 @@ class BootReceiver : BroadcastReceiver() {
         val action = intent.action ?: return
         if (action != Intent.ACTION_BOOT_COMPLETED && action != QUICKBOOT_POWERON) return
         if (!BootStart.isEnabled(context)) return
+        BootStart.markBootLaunch()
         val launch = Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         runCatching { context.startActivity(launch) }

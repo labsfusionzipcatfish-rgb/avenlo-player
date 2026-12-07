@@ -268,4 +268,11 @@
 
     <!-- Avenlo: sleep timer -->
     <string name="sleep_timer_warning">Sleep timer: Avenlo closes in 1 minute</string>
+    <!-- Avenlo home screen -->
+    <string name="hub_add_playlist">Add playlist</string>
+    <string name="hub_change_playlist">Change playlist</string>
+    <string name="hub_reload">Reload</string>
+    <string name="hub_exit">Exit</string>
+    <string name="hub_playlist_label">Playlist · <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="hub_reloading">Reloading your playlist…</string>
 </resources>

@@ -199,6 +199,9 @@ fun SettingsScreen(
     onOpenPlaylist: () -> Unit,
     modifier: Modifier = Modifier,
     openEpgAdd: Boolean = false,
+    /** Avenlo home "Add playlist": open Playlists straight on its add form. */
+    openSourceAdd: Boolean = false,
+    onSourceAddConsumed: () -> Unit = {},
     onEpgAddConsumed: () -> Unit = {},
 ) {
     // A cross-script language change recreates the Activity so Android can apply the new script's
@@ -438,13 +441,17 @@ fun SettingsScreen(
     // Opening a sub-screen the ordinary way cancels any pending Quick-shortcut return, or the Back
     // from it would aim at the shortcut instead of the row just used.
     val open: (SettingsTab) -> Unit = { lastTab = it; deepReturnKey = null; videoSection = null; videoRowKey = null; tab = it }
+    var consumeSourceAdd by remember { mutableStateOf(false) }
+    LaunchedEffect(openSourceAdd) {
+        if (openSourceAdd) { consumeSourceAdd = true; open(SettingsTab.SOURCES); onSourceAddConsumed() }
+    }
     LaunchedEffect(openEpgAdd) {
         if (openEpgAdd) { consumeEpgAdd = true; open(SettingsTab.EPG); onEpgAddConsumed() }
     }
 
     when (tab) {
         SettingsTab.LANGUAGE -> { LanguageSettingsScreen(onBack = { tab = SettingsTab.ROOT }, modifier = modifier); return }
-        SettingsTab.SOURCES -> { ManageSourcesScreen(onBack = { tab = SettingsTab.ROOT }, modifier = modifier); return }
+        SettingsTab.SOURCES -> { ManageSourcesScreen(onBack = { tab = SettingsTab.ROOT; consumeSourceAdd = false }, modifier = modifier, startOnAdd = consumeSourceAdd); return }
         SettingsTab.EPG -> { tv.avenlo.player.features.settings.EpgSourcesScreen(onBack = { tab = SettingsTab.ROOT; consumeEpgAdd = false }, modifier = modifier, startOnAdd = consumeEpgAdd); return }
         SettingsTab.PROFILES -> { ManageProfilesScreen(onBack = { tab = SettingsTab.ROOT }, modifier = modifier); return }
         SettingsTab.BACKUP -> { Toned(TileTone.TERTIARY) { BackupScreen(onBack = { tab = SettingsTab.ROOT }, modifier = modifier) }; return }
@@ -581,57 +588,7 @@ fun SettingsScreen(
             onClick = { saveScroll(); dialogReturn = catchupRowFocus; showCatchupTime = true },
         ),
         RootGroup("group_appearance", stringResource(R.string.settings_appearance_group), AvenloIcon.PALETTE, stringResource(R.string.settings_group_summary_appearance)),
-        RootRow(
-            "theme", TileTone.PRIMARY, AvenloIcon.THEME,
-            title = stringResource(R.string.settings_theme), desc = stringResource(R.string.settings_theme_description),
-            chip = themeLabel(themeMode), chipTone = TileTone.PRIMARY,
-            focus = themeRowFocus,
-            onClick = { saveScroll(); dialogReturn = themeRowFocus; showTheme = true },
-        ),
-        RootRow(
-            "accent", TileTone.SECONDARY, AvenloIcon.PALETTE,
-            title = stringResource(R.string.settings_accent), desc = stringResource(R.string.settings_accent_description),
-            chip = if (customAccent.isNotBlank()) customAccent.uppercase() else stringResource(accent.labelRes),
-            chipTone = TileTone.SECONDARY,
-            focus = accentRowFocus,
-            onClick = { saveScroll(); dialogReturn = accentRowFocus; showAccent = true },
-        ),
-        RootRow(
-            "focus_highlight", TileTone.SECONDARY, AvenloIcon.FOCUS_HIGHLIGHT,
-            title = stringResource(R.string.settings_focus_highlight),
-            desc = stringResource(R.string.settings_focus_highlight_description),
-            chip = focusHighlightChip(focusHighlight, focusHighlightWidth),
-            chipTone = TileTone.SECONDARY,
-            focus = focusHighlightRowFocus,
-            onClick = { saveScroll(); dialogReturn = focusHighlightRowFocus; showFocusHighlight = true },
-        ),
-        // Glass Effect has enough controls to be a full settings screen; the root row only summarizes it.
-        RootRow(
-            tabRowKey(SettingsTab.GLASS_EFFECT), TileTone.PRIMARY, AvenloIcon.SPARKLE,
-            title = stringResource(R.string.settings_glass_effect), desc = stringResource(R.string.settings_glass_description),
-            chip = if (glassOn) glassPresetLabel(glassConfig.preset) else stringResource(R.string.common_off),
-            chipTone = if (glassOn) TileTone.PRIMARY else TileTone.SECONDARY,
-            focus = rowFocus.getValue(SettingsTab.GLASS_EFFECT),
-            onClick = { open(SettingsTab.GLASS_EFFECT) },
-        ),
-        if (themeMode == ThemeMode.DARK && !glassOn) RootRow(
-            "ambient_glow", TileTone.PRIMARY, AvenloIcon.GLOW,
-            title = stringResource(R.string.settings_ambient_glow),
-            desc = stringResource(R.string.settings_ambient_glow_description),
-            chip = stringResource(if (ambientGlowEnabled) R.string.common_on else R.string.common_off),
-            chipTone = if (ambientGlowEnabled) TileTone.PRIMARY else TileTone.SECONDARY,
-            focus = ambientGlowRowFocus,
-            onClick = { saveScroll(); dialogReturn = ambientGlowRowFocus; showAmbientGlow = true },
-        ) else null,
-        RootRow(
-            "fonts", TileTone.SECONDARY, AvenloIcon.TEXT_SIZE,
-            title = stringResource(R.string.settings_font_customization),
-            desc = stringResource(R.string.settings_font_customization_description),
-            chip = stringResource(R.string.common_percent, fontCustomization.sizePercent),
-            chipTone = TileTone.SECONDARY,
-            focus = fontCustomizationRowFocus,
-            onClick = { saveScroll(); dialogReturn = fontCustomizationRowFocus; showFontCustomization = true },
-        ),
+        // Avenlo: one fixed look, so no theme, accent, focus colour, glass, glow or font-family rows.
         RootRow(
             "popup_size", TileTone.SECONDARY, AvenloIcon.ZOOM,
             title = stringResource(R.string.settings_popup_size),
@@ -1031,23 +988,6 @@ fun SettingsScreen(
                 chip = downloadRoot.ifBlank { stringResource(R.string.settings_app_storage) }.let { java.io.File(it).name.ifBlank { it } }, chipTone = TileTone.TERTIARY) { saveScroll(); dialogReturn = searchFieldFocus; showFolderPicker = true },
             SettingsSearchEntry(stringResource(R.string.settings_group_data), stringResource(R.string.settings_backup_restore), stringResource(R.string.settings_search_keywords_backup), AvenloIcon.BACKUP, TileTone.TERTIARY) { open(SettingsTab.BACKUP) },
             SettingsSearchEntry(stringResource(R.string.settings_group_data), stringResource(R.string.settings_clear_history), stringResource(R.string.settings_search_keywords_history), AvenloIcon.HISTORY, TileTone.SECONDARY) { saveScroll(); dialogReturn = searchFieldFocus; showClearHistory = true },
-            SettingsSearchEntry(stringResource(R.string.settings_group_appearance), stringResource(R.string.settings_theme), stringResource(R.string.settings_search_keywords_theme), AvenloIcon.THEME, TileTone.PRIMARY,
-                chip = themeLabel(themeMode)) { saveScroll(); dialogReturn = searchFieldFocus; showTheme = true },
-            SettingsSearchEntry(stringResource(R.string.settings_group_appearance), stringResource(R.string.settings_accent), stringResource(R.string.settings_search_keywords_accent), AvenloIcon.PALETTE, TileTone.SECONDARY,
-                chip = if (customAccent.isNotBlank()) customAccent.uppercase() else stringResource(accent.labelRes), chipTone = TileTone.SECONDARY) { saveScroll(); dialogReturn = searchFieldFocus; showAccent = true },
-            SettingsSearchEntry(stringResource(R.string.settings_group_appearance), stringResource(R.string.settings_focus_highlight), stringResource(R.string.settings_search_keywords_focus), AvenloIcon.FOCUS_HIGHLIGHT, TileTone.SECONDARY,
-                chip = focusHighlightChip(focusHighlight, focusHighlightWidth), chipTone = TileTone.SECONDARY) { saveScroll(); dialogReturn = searchFieldFocus; showFocusHighlight = true },
-            if (themeMode == ThemeMode.DARK && !glassOn) SettingsSearchEntry(stringResource(R.string.settings_group_appearance), stringResource(R.string.settings_ambient_glow), stringResource(R.string.settings_ambient_glow_description), AvenloIcon.GLOW, TileTone.PRIMARY,
-                chip = stringResource(if (ambientGlowEnabled) R.string.common_on else R.string.common_off), chipTone = if (ambientGlowEnabled) TileTone.PRIMARY else TileTone.SECONDARY) { saveScroll(); dialogReturn = searchFieldFocus; showAmbientGlow = true } else null,
-        SettingsSearchEntry(
-            stringResource(R.string.settings_group_appearance),
-            stringResource(R.string.settings_font_customization),
-                stringResource(R.string.settings_search_keywords_fonts),
-                AvenloIcon.TEXT_SIZE,
-                TileTone.SECONDARY,
-                chip = stringResource(R.string.common_percent, fontCustomization.sizePercent),
-            chipTone = TileTone.SECONDARY,
-        ) { saveScroll(); dialogReturn = searchFieldFocus; showFontCustomization = true },
         SettingsSearchEntry(
             stringResource(R.string.settings_group_appearance),
             stringResource(R.string.settings_popup_size),
