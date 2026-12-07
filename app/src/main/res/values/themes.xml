@@ -4,7 +4,7 @@
       theme only governs the launch window before Compose draws, so we keep it minimal and paint the
       window the brand background to avoid a flash. App default theme is AMOLED dark.
     -->
-    <style name="Theme.OwnTV" parent="@android:style/Theme.Material.NoActionBar">
+    <style name="Theme.Avenlo" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/owntv_window_bg</item>
         <item name="android:statusBarColor">@color/owntv_window_bg</item>
         <item name="android:navigationBarColor">@color/owntv_window_bg</item>
@@ -13,12 +13,12 @@
 
     <!--
       Launch theme (audit ST3). The activity starts in this theme so the cold start shows the cyan
-      play-mark on the same window background as Theme.OwnTV — no colour flash at handoff — and
-      MainActivity switches to Theme.OwnTV via postSplashScreenTheme once a real destination is ready.
+      play-mark on the same window background as Theme.Avenlo — no colour flash at handoff — and
+      MainActivity switches to Theme.Avenlo via postSplashScreenTheme once a real destination is ready.
     -->
-    <style name="Theme.OwnTV.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.Avenlo.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/avenlo_splash_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
-        <item name="postSplashScreenTheme">@style/Theme.OwnTV</item>
+        <item name="postSplashScreenTheme">@style/Theme.Avenlo</item>
     </style>
 </resources>

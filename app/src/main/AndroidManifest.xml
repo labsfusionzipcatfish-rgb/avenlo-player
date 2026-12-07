@@ -43,7 +43,7 @@
         android:required="false" />
 
     <application
-        android:name=".OwnTVApp"
+        android:name=".AvenloApp"
         android:allowBackup="false"
         android:banner="@drawable/tv_banner"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -53,7 +53,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OwnTV"
+        android:theme="@style/Theme.Avenlo"
         android:usesCleartextTraffic="true"
         tools:targetApi="26">
 
@@ -68,7 +68,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Disable WorkManager default auto-init; OwnTVApp provides Configuration. -->
+        <!-- Disable WorkManager default auto-init; AvenloApp provides Configuration. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
@@ -92,7 +92,7 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustPan"
-            android:theme="@style/Theme.OwnTV.Starting">
+            android:theme="@style/Theme.Avenlo.Starting">
             <!-- LEANBACK_LAUNCHER shows it on TV launchers; LAUNCHER shows it on phone/tablet/box home
                  screens (so non-TV devices get an app icon, not just an install). -->
             <intent-filter>
@@ -106,10 +106,10 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:host="play"
-                    android:scheme="owntv" />
+                    android:scheme="avenlo" />
                 <data
                     android:host="open"
-                    android:scheme="owntv" />
+                    android:scheme="avenlo" />
             </intent-filter>
         </activity>
 

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "tv.own.owntv.baselineprofile"
+    namespace = "tv.avenlo.player.baselineprofile"
     compileSdk {
         version = release(37)
     }

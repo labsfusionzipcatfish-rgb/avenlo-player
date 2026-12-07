@@ -1,4 +1,4 @@
-package tv.own.owntv.baselineprofile
+package tv.avenlo.player.baselineprofile
 
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -116,7 +116,7 @@ class BaselineProfileGenerator {
     }
 
     private companion object {
-        const val PACKAGE = "tv.own.owntv"
+        const val PACKAGE = "tv.avenlo.player"
         const val NAV_ITEMS = 6
         const val SCROLL_STEPS = 8
         const val SETTLE_MS = 350L

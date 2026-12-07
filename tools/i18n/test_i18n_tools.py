@@ -535,7 +535,7 @@ class TestValidateStrings(unittest.TestCase):
         self.assertIn("catalogue-only locale must not have a resource directory", out)
 
     def test_language_page_has_one_global_cta_and_remote_safe_contribution_panel(self):
-        screen = (ROOT / "app/src/main/java/tv/own/owntv/features/settings/LanguageSettingsScreen.kt").read_text()
+        screen = (ROOT / "app/src/main/java/tv/avenlo/player/features/settings/LanguageSettingsScreen.kt").read_text()
         page = screen.split("if (showContribution)", 1)[0]
         self.assertEqual(1, page.count("settings_language_help_translate"))
         self.assertEqual(1, screen.count("CompanionLink.renderQr(url)"))
@@ -566,7 +566,7 @@ class TestValidateStrings(unittest.TestCase):
             screen.index("label = stringResource(R.string.settings_language_help_translate)"),
             screen.index("if (showSystemDefault)"),
         )
-        settings = (ROOT / "app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt").read_text()
+        settings = (ROOT / "app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt").read_text()
         appearance = settings.index(
             'RootGroup("group_appearance", stringResource(R.string.settings_appearance_group)'
         )
@@ -575,7 +575,7 @@ class TestValidateStrings(unittest.TestCase):
         theme = settings.index("title = stringResource(R.string.settings_theme),")
         self.assertLess(appearance, theme)
         self.assertLess(app, language)
-        view_model = (ROOT / "app/src/main/java/tv/own/owntv/features/settings/LanguageSettingsViewModel.kt").read_text()
+        view_model = (ROOT / "app/src/main/java/tv/avenlo/player/features/settings/LanguageSettingsViewModel.kt").read_text()
         self.assertIn("sortedBy { it.englishName.lowercase(Locale.ROOT) }", view_model)
         self.assertNotIn("sortedBy { it.endonym.lowercase() }", view_model)
 
@@ -589,7 +589,7 @@ class TestValidateStrings(unittest.TestCase):
             request_url,
         )
         self.assertEqual(70, config["translationReadinessThresholdPercent"])
-        generated = (ROOT / "app/src/main/java/tv/own/owntv/core/i18n/SupportedLocales.kt").read_text()
+        generated = (ROOT / "app/src/main/java/tv/avenlo/player/core/i18n/SupportedLocales.kt").read_text()
         readme = (ROOT / "README.md").read_text()
         guide = (ROOT / "tools/i18n/README.md").read_text()
         self.assertIn(f'CONTRIBUTION_PROJECT_URL: String = "{url}"', generated)

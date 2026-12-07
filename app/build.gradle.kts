@@ -27,7 +27,7 @@ plugins {
 }
 
 android {
-    namespace = "tv.own.owntv"
+    namespace = "tv.avenlo.player"
     compileSdk {
         version = release(37)
     }
@@ -36,7 +36,7 @@ android {
     // the repo. Gradle only reads gradle.properties from GRADLE_USER_HOME or the project dir, so this
     // one is loaded by hand. Declared here because defaultConfig below already needs it.
     val localSigningProps = Properties().apply {
-        val f = File("E:/MEGA/CODE/OwnTV_Gradle/owntv-signing.properties")
+        val f = File(System.getenv("AVENLO_SIGNING_PROPS") ?: "../avenlo-signing.properties")
         if (f.isFile) f.inputStream().use { load(it) }
     }
 
@@ -71,19 +71,19 @@ android {
             "DEV_TOOLS",
             (
                 (
-                    providers.gradleProperty("owntv.devTools").orNull
-                        ?: localSigningProps.getProperty("owntv.devTools")
+                    providers.gradleProperty("avenlo.devTools").orNull
+                        ?: localSigningProps.getProperty("avenlo.devTools")
                     ) == "true"
                 ).toString(),
         )
 
-        // Shared secret the default metadata Worker's edge rule requires (`x-owntv-key`). NEVER in the
+        // Shared secret the default metadata Worker's edge rule requires (`x-avenlo-key`). NEVER in the
         // repo: env var (how CI injects the GitHub secret) > Gradle property > the out-of-repo properties
         // file, exactly like the signing values below. Fork CI and fresh clones resolve "" and keep
         // working — a blank key makes the app fall back to the unprotected workers.dev base URL.
-        val edgeKey = System.getenv("OWNTV_EDGE_KEY")
-            ?: providers.gradleProperty("owntv.edgeKey").orNull
-            ?: localSigningProps.getProperty("owntv.edgeKey")
+        val edgeKey = System.getenv("AVENLO_EDGE_KEY")
+            ?: providers.gradleProperty("avenlo.edgeKey").orNull
+            ?: localSigningProps.getProperty("avenlo.edgeKey")
             ?: ""
         buildConfigField("String", "TMDB_EDGE_KEY", "\"${edgeKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
 
@@ -131,14 +131,14 @@ android {
             ?: providers.gradleProperty(property).orNull
             ?: localSigningProps.getProperty(property)
 
-    val releaseKeystore = signingValue("KEYSTORE_FILE", "owntv.keystoreFile")
+    val releaseKeystore = signingValue("KEYSTORE_FILE", "avenlo.keystoreFile")
     signingConfigs {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
-                storePassword = signingValue("KEYSTORE_PASSWORD", "owntv.keystorePassword")
-                keyAlias = signingValue("KEY_ALIAS", "owntv.keyAlias")
-                keyPassword = signingValue("KEY_PASSWORD", "owntv.keyPassword")
+                storePassword = signingValue("KEYSTORE_PASSWORD", "avenlo.keystorePassword")
+                keyAlias = signingValue("KEY_ALIAS", "avenlo.keyAlias")
+                keyPassword = signingValue("KEY_PASSWORD", "avenlo.keyPassword")
             }
         }
     }

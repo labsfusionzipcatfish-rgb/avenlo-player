@@ -54,7 +54,7 @@ block = (
 io.open(p, "w", encoding="utf-8").write(s.replace(anchor, block + anchor))
 
 # ------------------------------------------------------------- ViewModel
-edit("app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt", [(
+edit("app/src/main/java/tv/avenlo/player/features/settings/SettingsViewModel.kt", [(
     "    fun startRemoteImageListener(port: Int) = companion.startForImageUpload(port)",
     "    fun startRemoteImageListener(port: Int) = companion.startForImageUpload(port)\n"
     "\n"
@@ -65,7 +65,7 @@ edit("app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt", [(
 )])
 
 # ------------------------------------------------------------- Metadata screen
-p = "app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt"
+p = "app/src/main/java/tv/avenlo/player/features/settings/MetadataSettingsScreen.kt"
 s = io.open(p, encoding="utf-8").read()
 
 

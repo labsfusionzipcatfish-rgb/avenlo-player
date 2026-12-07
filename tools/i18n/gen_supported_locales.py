@@ -33,7 +33,7 @@ README_END = "<!-- i18n-contribution:end -->"
 GUIDE_START = "<!-- canonical-weblate:start -->"
 GUIDE_END = "<!-- canonical-weblate:end -->"
 
-PACKAGE = "tv.own.owntv.core.i18n"
+PACKAGE = "tv.avenlo.player.core.i18n"
 
 
 def _community_config() -> dict:
