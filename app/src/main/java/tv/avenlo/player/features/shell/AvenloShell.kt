@@ -794,28 +794,8 @@ fun AvenloShell(
             )
           } else
           Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            Sidebar(
-                selected = selectedSection,
-                onSelect = { section ->
-                    if (trendingSearchActive || section == MainSection.SEARCH) {
-                        searchVm.setQuery("")
-                        trendingSearchActive = false
-                        restoreTrendingSearchFocus = false
-                    }
-                    onSelectSection(section)
-                },
-                visibleSections = visibleSections,
-                avatarId = avatarId,
-                onPickAvatar = { showAvatarPicker = true },
-                profileName = profileName,
-                sourceSummary = sourceSummary,
-                onSwitchProfile = onSwitchProfile,
-                selectedItemFocusRequester = sidebarFocus,
-                onFocused = { focusedLayer = ShellLayer.SIDEBAR },
-                topInset = shellTopBarHeight,
-                nowPlaying = nowPlayingRail,
-                onNowPlaying = enterNowPlaying,
-            )
+            // Avenlo: no side menu. Sections are reached from the home screen; a round back
+            // button in the top bar (holding the old menu's focus spot) returns there.
 
             Column(
                 modifier = Modifier
@@ -907,9 +887,12 @@ fun AvenloShell(
                             )
                         }
                     } else null,
-                    leadingExtension = Dimens.SidebarWidthCollapsed,
+                    leadingExtension = 0.dp,
+                    onHome = { onSelectSection(MainSection.HOME) },
+                    homeFocusRequester = sidebarFocus,
+                    onHomeFocused = { focusedLayer = ShellLayer.SIDEBAR },
                 )
-                Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 0.dp, end = 6.dp, bottom = 6.dp)) {
+                Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 6.dp)) {
                     when {
                         selectedSection == MainSection.SETTINGS -> SettingsScreen(
                             themeMode = themeMode,

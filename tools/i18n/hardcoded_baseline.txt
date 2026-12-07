@@ -315,7 +315,7 @@
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_center
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_left
 1	app/src/main/java/tv/avenlo/player/features/settings/data/SubtitleStyle.kt	top_right
-2	app/src/main/java/tv/avenlo/player/features/shell/AvenloShell.kt	\0
+1	app/src/main/java/tv/avenlo/player/features/shell/AvenloShell.kt	\0
 1	app/src/main/java/tv/avenlo/player/features/shell/ShellViewModel.kt	\0
 1	app/src/main/java/tv/avenlo/player/features/shell/components/MediaDetailsScreen.kt	\0
 6	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	#

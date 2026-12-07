@@ -1,5 +1,13 @@
 package tv.avenlo.player.features.shell.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.text.format.DateFormat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -82,6 +90,10 @@ fun TopBar(
     // The shell reserves this width for its navigation rail. Extending into that reservation lets
     // the top bar own the complete top strip while the rail itself begins below it.
     leadingExtension: Dp = 0.dp,
+    /** Avenlo: round back-to-home button at the far left (replaces the side menu). */
+    onHome: (() -> Unit)? = null,
+    homeFocusRequester: FocusRequester? = null,
+    onHomeFocused: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = AvenloTheme.colors
@@ -119,6 +131,7 @@ fun TopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (onHome != null) HomeBackButton(onHome, homeFocusRequester, onHomeFocused)
             SectionChip(label = sectionLabel)
             SearchPill(onClick = onSearchClick, visible = searchVisible)
             // Only focusable while the nav panel holds focus (same rule as the search pill) so it can
@@ -130,7 +143,13 @@ fun TopBar(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             audioBar?.invoke()
             if (weatherInfo != null) WeatherChip(info = weatherInfo, fahrenheit = weatherFahrenheit)
-            ClockChip()
+            // Avenlo: no clock in the top bar; the small logo sits at the right instead.
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(tv.avenlo.player.R.drawable.avenlo_logo_white),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.FillHeight,
+                modifier = Modifier.height(22.dp),
+            )
             if (playlistName.isNotBlank()) {
                 PlaylistChip(
                     label = playlistName,
@@ -385,3 +404,30 @@ private fun WeatherConditionIcon(info: WeatherInfo, modifier: Modifier = Modifie
         }
     }
 }
+
+
+/** Avenlo: round Brown button with a back arrow; Olive with a White ring when focused. Goes Home. */
+@Composable
+private fun HomeBackButton(onClick: () -> Unit, focusRequester: FocusRequester?, onFocused: () -> Unit) {
+    val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    val bg = if (focused) tv.avenlo.player.ui.theme.AvenloPalette.Olive else tv.avenlo.player.ui.theme.AvenloPalette.Brown
+    val fg = if (focused) tv.avenlo.player.ui.theme.AvenloPalette.Coal else tv.avenlo.player.ui.theme.AvenloPalette.White
+    val label = androidx.compose.ui.res.stringResource(tv.avenlo.player.R.string.hub_back_home)
+    androidx.compose.foundation.layout.Box(
+        modifier = Modifier
+            .size(34.dp)
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .onFocusChanged { if (it.isFocused) onFocused() }
+            .androidx_semantics(label)
+            .clickable(interactionSource = src, indication = null, onClick = onClick)
+            .then(if (focused) Modifier.border(2.dp, tv.avenlo.player.ui.theme.AvenloPalette.White, androidx.compose.foundation.shape.CircleShape) else Modifier)
+            .background(bg, androidx.compose.foundation.shape.CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        AvenloIcon(icon = AvenloIcon.BACK, tint = fg, modifier = Modifier.size(16.dp))
+    }
+}
+
+private fun Modifier.androidx_semantics(label: String): Modifier =
+    this.then(Modifier.semantics { contentDescription = label })
