@@ -202,14 +202,7 @@ fun Sidebar(
                 .height(1.dp)
                 .background(colors.outlineVariant),
         )
-        ProfileCard(
-            expanded = expanded,
-            avatarId = avatarId,
-            profileName = profileName,
-            sourceSummary = sourceSummary,
-            onPickAvatar = onPickAvatar,
-            onSwitchProfile = onSwitchProfile,
-        )
+        // Avenlo: profiles are hidden, so the profile card (avatar + "switch profile") is not shown.
     }
 }
 

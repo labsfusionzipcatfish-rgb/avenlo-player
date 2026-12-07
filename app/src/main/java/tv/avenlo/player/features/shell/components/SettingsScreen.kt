@@ -542,13 +542,7 @@ fun SettingsScreen(
             focus = sleepRowFocus,
             onClick = { saveScroll(); dialogReturn = sleepRowFocus; showSleepTimer = true },
         ),
-        RootGroup("group_profile", stringResource(R.string.settings_profile_group), AvenloIcon.PERSON, stringResource(R.string.settings_group_summary_profile)),
-        RootRow(
-            tabRowKey(SettingsTab.PROFILES), TileTone.SECONDARY, AvenloIcon.PERSON,
-            title = stringResource(R.string.profiles_title), desc = stringResource(R.string.settings_profiles_description),
-            focus = rowFocus.getValue(SettingsTab.PROFILES),
-            onClick = { open(SettingsTab.PROFILES) },
-        ),
+        // Avenlo: profiles are hidden — one silent default profile, so no Profiles group here.
         RootGroup("group_sources", stringResource(R.string.settings_group_sources), AvenloIcon.PLAYLIST, stringResource(R.string.settings_group_summary_sources)),
         RootRow(
             tabRowKey(SettingsTab.SOURCES), TileTone.PRIMARY, AvenloIcon.PLAYLIST,
@@ -1016,7 +1010,6 @@ fun SettingsScreen(
         val entries = listOfNotNull(
             SettingsSearchEntry(stringResource(R.string.settings_app_group), stringResource(R.string.settings_language), stringResource(R.string.settings_search_keywords_language), AvenloIcon.LANGUAGE, TileTone.PRIMARY,
                 chip = languageChip, chipTone = TileTone.PRIMARY) { open(SettingsTab.LANGUAGE) },
-            SettingsSearchEntry(stringResource(R.string.settings_group_profile), stringResource(R.string.profiles_title), stringResource(R.string.settings_search_keywords_profiles), AvenloIcon.PERSON, TileTone.SECONDARY) { open(SettingsTab.PROFILES) },
             SettingsSearchEntry(stringResource(R.string.settings_group_sources), stringResource(R.string.settings_playlists), stringResource(R.string.settings_search_keywords_playlists), AvenloIcon.PLAYLIST, TileTone.PRIMARY) { open(SettingsTab.SOURCES) },
             SettingsSearchEntry(stringResource(R.string.settings_group_sources), stringResource(R.string.settings_epg_sources), stringResource(R.string.settings_search_keywords_epg), AvenloIcon.EPG, TileTone.PRIMARY) { open(SettingsTab.EPG) },
             SettingsSearchEntry(stringResource(R.string.settings_group_sources), stringResource(R.string.content_epg_time_offset), stringResource(R.string.settings_search_keywords_epg_offset), AvenloIcon.EPG, TileTone.SECONDARY,

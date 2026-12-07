@@ -468,14 +468,8 @@ class MainActivity : ComponentActivity() {
                                 onDeepLinkConsumed = { pendingDeepLink = null },
                                 isOffline = !isOnline,
                                 onExitApp = { finish() },
-                                onSwitchProfile = {
-                                    // Stop playback and return to the "Who's watching?" gate — no app restart.
-                                    player.onAppBackgrounded(); player.discardBackgroundRestore(); previewEngine.stop(); previewEngine.discardBackgroundRestore(); heroPreviewEngine.stop()
-                                    // Force the gate open even with a single unpinned profile (cold-start gate would
-                                    // skip it). requestSwitchProfile() clears the active profile
-                                    // authentication and raises the request.
-                                    gateSession.requestSwitchProfile()
-                                },
+                                // Avenlo: profiles are hidden; a profile-switch request is ignored.
+                                onSwitchProfile = {},
                                 modifier = Modifier.fillMaxSize(),
                             )
                             // No unexpected combination of asynchronous state may fall through to

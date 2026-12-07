@@ -3527,7 +3527,6 @@
 1	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_layout
 1	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_network
 1	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_playback
-1	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_profile
 5	preference-key	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_quick
 1	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	group_sources
 2	technical	app/src/main/java/tv/avenlo/player/features/shell/components/SettingsScreen.kt	jpeg

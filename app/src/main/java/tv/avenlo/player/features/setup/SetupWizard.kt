@@ -78,7 +78,7 @@ import tv.avenlo.player.ui.components.summaryText
 import tv.avenlo.player.ui.components.warningText
 import tv.avenlo.player.ui.theme.AvenloTheme
 
-private enum class Step { WELCOME, DISCLAIMER, SETUP_CHOICE, CREATE_PROFILE, ADD_CONTENT, ADD_SOURCE_CHOOSER, ADD_SOURCE_REMOTE, ADD_SOURCE, IMPORTING, EXISTING, IMPORT_BACKUP_CHOOSER, IMPORT_BACKUP_REMOTE, IMPORT_BACKUP }
+private enum class Step { AUTO_PROFILE, WELCOME, DISCLAIMER, SETUP_CHOICE, CREATE_PROFILE, ADD_CONTENT, ADD_SOURCE_CHOOSER, ADD_SOURCE_REMOTE, ADD_SOURCE, IMPORTING, EXISTING, IMPORT_BACKUP_CHOOSER, IMPORT_BACKUP_REMOTE, IMPORT_BACKUP }
 
 /**
  * Onboarding for one profile. [firstRun] shows language/welcome/disclaimer; otherwise it starts at profile
@@ -92,7 +92,7 @@ fun Onboarding(firstRun: Boolean, onDone: (Long?) -> Unit, onCancel: () -> Unit,
     val defaultIptvName = stringResource(R.string.setup_default_iptv)
     val defaultPlaylistName = stringResource(R.string.setup_name_default_playlist)
     val defaultPortalName = stringResource(R.string.setup_default_portal)
-    var step by rememberSaveable(firstRun) { mutableStateOf(if (firstRun) Step.WELCOME else Step.CREATE_PROFILE) }
+    var step by rememberSaveable(firstRun) { mutableStateOf(if (firstRun) Step.AUTO_PROFILE else Step.CREATE_PROFILE) }
     val importState by vm.state.collectAsStateWithLifecycle()
     val progress by vm.progress.collectAsStateWithLifecycle()
     val epgSync by vm.epgSync.collectAsStateWithLifecycle()
@@ -103,10 +103,16 @@ fun Onboarding(firstRun: Boolean, onDone: (Long?) -> Unit, onCancel: () -> Unit,
     var backupOrigin by remember { mutableStateOf(Step.ADD_CONTENT) }
 
     // Refresh the "existing playlists" availability whenever we land on the add-content step.
+    // Avenlo: no profiles in the UI. First run makes one hidden default profile, then goes straight
+    // to the IPTV login form (playlist name, server, username, password or an M3U link).
+    LaunchedEffect(step) {
+        if (step == Step.AUTO_PROFILE) vm.createProfile(defaultProfileName, 0, false, null) { step = Step.ADD_SOURCE }
+    }
     LaunchedEffect(step) { if (step == Step.ADD_CONTENT) existing = runCatching { vm.availableExistingSources() }.getOrDefault(emptyList()) }
 
     Box(modifier = modifier.fillMaxSize().background(AvenloTheme.colors.background)) {
         when (step) {
+            Step.AUTO_PROFILE -> Unit // one frame while the hidden default profile is created
             Step.WELCOME -> WelcomeScreen(onNext = { step = Step.DISCLAIMER })
             Step.DISCLAIMER -> DisclaimerScreen(onAgree = { step = Step.SETUP_CHOICE }, onBack = { step = Step.WELCOME })
             // First decision: start fresh or bring everything back from a backup (profiles included —

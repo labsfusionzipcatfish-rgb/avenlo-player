@@ -96,6 +96,7 @@
             android:banner="@drawable/tv_banner"
             android:exported="true"
             android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustPan"
             android:theme="@style/Theme.Avenlo.Starting">
             <!-- LEANBACK_LAUNCHER shows it on TV launchers; LAUNCHER shows it on phone/tablet/box home
