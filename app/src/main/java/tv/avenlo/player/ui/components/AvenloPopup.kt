@@ -1,6 +1,13 @@
 package tv.avenlo.player.ui.components
 
 import android.view.WindowManager
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.composed
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -113,7 +120,20 @@ fun AvenloPopup(
             fontScale = baseDensity.fontScale / popupScale,
         )
 
-        Box(Modifier.fillMaxSize()) {
+        // Avenlo: tapping the dimmed area around a popup closes it. The popup fills the screen with
+        // its own scrim, so Android never sees an "outside" touch; instead each dialog panel records
+        // its bounds and a tap that lands outside all of them (and wasn't used by a control) dismisses.
+        val panels = remember { PopupPanels() }
+        Box(
+            Modifier.fillMaxSize().then(
+                if (dismissOnClickOutside) Modifier.pointerInput(onDismissRequest) {
+                    detectTapGestures { pos ->
+                        val p = androidx.compose.ui.geometry.Offset(pos.x, pos.y)
+                        if (panels.rects.values.none { it.contains(p) }) onDismissRequest()
+                    }
+                } else Modifier,
+            ),
+        ) {
             // Centre inside the unobstructed physical band. ADJUST_NOTHING ensures this is the only
             // movement, eliminating double pan/translation across different TV implementations.
             Box(
@@ -124,6 +144,7 @@ fun AvenloPopup(
                 contentAlignment = Alignment.Center,
             ) {
                 CompositionLocalProvider(
+                    LocalPopupPanels provides panels,
                     LocalDensity provides popupDensity,
                     LocalTvImeWatcher provides watcher,
                     LocalTvImeMetrics provides metrics,
@@ -137,4 +158,21 @@ fun AvenloPopup(
             }
         }
     }
+}
+
+
+/** Bounds of the dialog panels inside one [AvenloPopup], in window coordinates. */
+internal class PopupPanels { val rects = mutableMapOf<Any, Rect>() }
+
+internal val LocalPopupPanels = staticCompositionLocalOf<PopupPanels?> { null }
+
+/**
+ * Records this element's bounds as "inside the popup" so a tap on it never counts as a tap outside.
+ * No-op outside an [AvenloPopup]. Applied automatically to every dialog panel via glass().
+ */
+fun popupPanelBounds(): Modifier = Modifier.composed {
+    val registry = LocalPopupPanels.current ?: return@composed Modifier
+    val key = remember { Any() }
+    DisposableEffect(registry, key) { onDispose { registry.rects.remove(key) } }
+    Modifier.onGloballyPositioned { registry.rects[key] = it.boundsInWindow() }
 }

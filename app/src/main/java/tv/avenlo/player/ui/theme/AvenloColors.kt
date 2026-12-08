@@ -220,13 +220,15 @@ val LocalAvenloColors = staticCompositionLocalOf { ownTvColors(isDark = true, ac
 /**
  * Avenlo's one and only look: Coal, Brown, Olive and White. Theme mode, accent presets, custom
  * accents and focus colours are not offered, so every screen draws from this single palette.
- *   Coal  #242224 – background
+ *   Black #000000 – background (Coal #242224 for text on Olive)
  *   Brown #46413C – tiles, rows, fields, panels
  *   Olive #8F9289 – selected item / primary actions / secondary text on Coal
  *   White #F4F4F4 – text, icons and the remote's focus ring
  */
 object AvenloPalette {
     val Coal = Color(0xFF242224)
+    /** Screen background: pure black (design update). Coal stays for text on Olive. */
+    val Black = Color(0xFF000000)
     val CoalDeep = Color(0xFF1B1A1B)
     val CoalRaised = Color(0xFF302D2D)
     val Brown = Color(0xFF46413C)
@@ -241,9 +243,9 @@ object AvenloPalette {
 fun avenloColors(): AvenloColors = with(AvenloPalette) {
     AvenloColors(
         isDark = true,
-        background = Coal,
-        surface = Coal,
-        surfaceContainerLowest = CoalDeep,
+        background = Black,
+        surface = Black,
+        surfaceContainerLowest = Black,
         surfaceContainerLow = CoalRaised,
         surfaceContainer = CoalRaised,
         surfaceContainerHigh = Brown,

@@ -77,7 +77,7 @@ fun AvenloHubScreen(
     var showSleep by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
 
-    BoxWithConstraints(modifier = modifier.fillMaxSize().background(AvenloPalette.Coal)) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize().background(AvenloPalette.Black)) {
         // Design grid 960×540 dp; scale it uniformly to fit.
         val k = minOf(maxWidth / 960.dp, maxHeight / 540.dp).coerceAtMost(1.6f)
         fun d(v: Float): Dp = (v * k).dp

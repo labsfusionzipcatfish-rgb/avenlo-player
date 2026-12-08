@@ -446,6 +446,22 @@ fun Modifier.glass(
     surface: GlassSurface,
     baseFill: Color,
     shape: Shape = RectangleShape,
+    frostScale: Float = 1f,
+    interaction: GlassInteraction = GlassInteraction.IDLE,
+    idleRimAlpha: Float? = null,
+    condenseChrome: Boolean = false,
+): Modifier {
+    // Avenlo: a dialog panel records where it sits, so a tap outside every panel closes the popup
+    // (see AvenloPopup). Bounds only; it never consumes touches, so buttons inside are unaffected.
+    val base = if (surface == GlassSurface.DIALOGS) this.then(tv.avenlo.player.ui.components.popupPanelBounds()) else this
+    return base.glassImpl(surface, baseFill, shape, frostScale, interaction, idleRimAlpha, condenseChrome)
+}
+
+@Composable
+private fun Modifier.glassImpl(
+    surface: GlassSurface,
+    baseFill: Color,
+    shape: Shape = RectangleShape,
     // Per-call frost multiplier (0..1) applied on top of the global blurStrength — lets small chrome
     // (e.g. top-bar chips) read as lighter glass than the big panels without changing the global setting.
     frostScale: Float = 1f,
